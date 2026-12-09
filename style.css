@@ -1,0 +1,8 @@
+:root{--navy:#142b4a;--blue:#245da8;--bg:#f4f7fb}
+body{background:var(--bg);font-family:Arial,sans-serif;color:#1d2a3a}
+.sidebar{background:var(--navy)}
+.sidebar .nav-link{color:#d7e3f5;border-radius:8px;padding:10px 12px}
+.sidebar .nav-link:hover,.sidebar .nav-link.active{background:#294d79;color:#fff}
+.stat-card,.panel{background:#fff;border:1px solid #e6ebf2;border-radius:14px;padding:20px;box-shadow:0 3px 14px rgba(22,45,75,.04)}
+.stat-card p{color:#66758a;margin-bottom:8px}.stat-card h2{font-weight:700;color:var(--blue)}
+.panel h4{font-weight:700}.table thead th{color:#64748b;font-size:.85rem}

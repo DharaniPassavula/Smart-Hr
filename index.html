@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartHR | Employee Management</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container-fluid">
+  <div class="row min-vh-100">
+    <aside class="col-md-2 sidebar p-4">
+      <h3 class="text-white">SmartHR</h3><p class="text-white-50 small">People operations</p>
+      <nav class="nav flex-column gap-2 mt-4">
+        <a class="nav-link active" href="#dashboard">Dashboard</a>
+        <a class="nav-link" href="#employees">Employees</a>
+        <a class="nav-link" href="#attendance">Attendance</a>
+        <a class="nav-link" href="#leaves">Leave requests</a>
+      </nav>
+    </aside>
+    <main class="col-md-10 p-4">
+      <header class="d-flex justify-content-between align-items-center mb-4">
+        <div><h2 class="mb-1">HR Dashboard</h2><p class="text-secondary mb-0">Employee overview and daily activity</p></div>
+        <span class="badge text-bg-primary p-2">Admin demo</span>
+      </header>
+      <div id="message" class="alert d-none" role="alert"></div>
+      <section id="dashboard">
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6 col-xl-3"><div class="stat-card"><p>Total employees</p><h2 id="totalEmployees">0</h2></div></div>
+          <div class="col-sm-6 col-xl-3"><div class="stat-card"><p>Present today</p><h2 id="presentToday">0</h2></div></div>
+          <div class="col-sm-6 col-xl-3"><div class="stat-card"><p>Pending leaves</p><h2 id="pendingLeaves">0</h2></div></div>
+          <div class="col-sm-6 col-xl-3"><div class="stat-card"><p>Approved leaves</p><h2 id="approvedLeaves">0</h2></div></div>
+        </div>
+      </section>
+
+      <section id="employees" class="panel mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h4>Employees</h4><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#employeeModal">Add employee</button>
+        </div>
+        <div class="table-responsive"><table class="table align-middle">
+          <thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Designation</th><th>Action</th></tr></thead>
+          <tbody id="employeeRows"><tr><td colspan="5">Loading...</td></tr></tbody>
+        </table></div>
+      </section>
+
+      <section id="attendance" class="panel mb-4">
+        <h4>Attendance</h4>
+        <p class="text-secondary">Choose an employee ID from the employee table to record attendance.</p>
+        <div class="input-group mb-3" style="max-width:420px">
+          <input id="attendanceEmployeeId" class="form-control" type="number" min="1" placeholder="Employee ID">
+          <button id="checkInBtn" class="btn btn-success">Check in</button>
+        </div>
+        <div class="table-responsive"><table class="table"><thead><tr><th>Employee</th><th>Date</th><th>Check in</th><th>Check out</th><th>Action</th></tr></thead><tbody id="attendanceRows"></tbody></table></div>
+      </section>
+
+      <section id="leaves" class="panel mb-4">
+        <h4>Leave requests</h4>
+        <form id="leaveForm" class="row g-2 mb-3">
+          <div class="col-md-2"><input class="form-control" id="leaveEmployeeId" type="number" placeholder="Employee ID" required></div>
+          <div class="col-md-2"><input class="form-control" id="leaveStart" type="date" required></div>
+          <div class="col-md-2"><input class="form-control" id="leaveEnd" type="date" required></div>
+          <div class="col-md-4"><input class="form-control" id="leaveReason" placeholder="Reason" required></div>
+          <div class="col-md-2"><button class="btn btn-primary w-100">Apply leave</button></div>
+        </form>
+        <div class="table-responsive"><table class="table"><thead><tr><th>Employee</th><th>Dates</th><th>Reason</th><th>Status</th><th>Decision</th></tr></thead><tbody id="leaveRows"></tbody></table></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="modal fade" id="employeeModal" tabindex="-1">
+ <div class="modal-dialog"><div class="modal-content">
+  <form id="employeeForm">
+   <div class="modal-header"><h5 class="modal-title">Add employee</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+   <div class="modal-body">
+    <input class="form-control mb-2" id="fullName" placeholder="Full name" required>
+    <input class="form-control mb-2" id="email" type="email" placeholder="Email" required>
+    <input class="form-control mb-2" id="department" placeholder="Department" required>
+    <input class="form-control mb-2" id="designation" placeholder="Designation" required>
+    <input class="form-control mb-2" id="phone" placeholder="Phone">
+    <label class="form-label">Joining date</label><input class="form-control" id="joiningDate" type="date">
+   </div>
+   <div class="modal-footer"><button class="btn btn-primary">Save employee</button></div>
+  </form>
+ </div></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body></html>
